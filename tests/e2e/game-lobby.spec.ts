@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 import {
+  EUROPEAN_WHEEL_ORDER,
+  getRouletteColor,
+  isWinningPrediction,
+  spinRoulette,
+} from "@/lib/roulette";
+import {
   calculateHandValue,
   createDeck,
   hitPracticeRound,
@@ -13,7 +19,7 @@ test.describe("VoltStake game lobby", () => {
     await page.goto("/games");
   });
 
-  test("renders the lobby and all 12 development concepts", async ({ page }) => {
+  test("renders the lobby and all 12 game experiences", async ({ page }) => {
     await expect(page).toHaveURL(/\/games$/);
     await expect(page).toHaveTitle(/Game Lobby \| VoltStake/);
     await expect(
@@ -21,8 +27,8 @@ test.describe("VoltStake game lobby", () => {
     ).toBeVisible();
     await expect(page.locator("article.lobby-card")).toHaveCount(12);
     await expect(page.getByText("12 of 12 experiences")).toBeVisible();
-    await expect(page.getByText("IN DEVELOPMENT", { exact: true })).toHaveCount(11);
-    await expect(page.getByText("PRACTICE MODE", { exact: true })).toHaveCount(1);
+    await expect(page.getByText("IN DEVELOPMENT", { exact: true })).toHaveCount(10);
+    await expect(page.getByText("PRACTICE MODE", { exact: true })).toHaveCount(2);
     await expect(
       page.getByText("FREE SOCIAL PLAY · NO CASH VALUE", { exact: true }),
     ).toBeVisible();
@@ -273,6 +279,183 @@ test.describe("Blackjack rules engine", () => {
   });
 });
 
+test.describe("European Roulette practice simulator", () => {
+  test("opens from the European Roulette lobby card", async ({ page }) => {
+    await page.goto("/games");
+
+    await page.getByRole("link", {
+      name: "Open European Roulette practice mode",
+    }).click();
+
+    await expect(page).toHaveURL(/\/games\/roulette$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /EUROPEAN ROULETTE/i }),
+    ).toBeVisible();
+  });
+
+  test("renders the single-zero wheel and free-play practice details", async ({ page }) => {
+    await page.goto("/games/roulette");
+
+    await expect(page).toHaveTitle(/European Roulette Practice \| VoltStake/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /EUROPEAN ROULETTE/i }),
+    ).toBeVisible();
+    await expect(page.locator(".roulette-pocket")).toHaveCount(37);
+    await expect(page.getByText("NO WAGERS · NO PRIZES")).toBeVisible();
+    await expect(
+      page.getByText(/No real-money activity, wagers, deposits, withdrawals/),
+    ).toBeVisible();
+
+    const stats = page.getByRole("region", {
+      name: "Practice session statistics",
+    });
+    await expect(stats.locator(".roulette-stat-value").nth(0)).toHaveText("0");
+    await expect(stats.locator(".roulette-stat-value").nth(1)).toHaveText("0");
+    await expect(stats.locator(".roulette-stat-value").nth(2)).toHaveText("0");
+    await expect(stats.locator(".roulette-stat-value").nth(3)).toHaveText("0%");
+  });
+
+  test("allows colour, parity and range predictions to be selected", async ({ page }) => {
+    await page.goto("/games/roulette");
+
+    const types = page.getByRole("group", { name: "Prediction type" });
+    const options = page.getByRole("group", { name: "Prediction options" });
+
+    await types.getByRole("button", { name: "Colour" }).click();
+    const green = options.getByRole("button", { name: "Predict green" });
+    await green.click();
+    await expect(green).toHaveAttribute("aria-pressed", "true");
+
+    await types.getByRole("button", { name: "Odd / even" }).click();
+    const even = options.getByRole("button", { name: "Predict even" });
+    await even.click();
+    await expect(even).toHaveAttribute("aria-pressed", "true");
+
+    await types.getByRole("button", { name: "Low / high" }).click();
+    const high = options.getByRole("button", { name: /Predict high range/ });
+    await high.click();
+    await expect(high).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("completes a spin and updates the local session statistics", async ({ page }) => {
+    test.setTimeout(15000);
+    await page.goto("/games/roulette");
+
+    await page.getByRole("button", { name: "Spin Practice Wheel" }).click();
+
+    await expect(page.getByRole("status")).toContainText(
+      /Correct prediction|No match/,
+      { timeout: 8000 },
+    );
+    await expect(page.locator(".roulette-result-number")).toBeVisible();
+
+    const stats = page.getByRole("region", {
+      name: "Practice session statistics",
+    });
+
+    await expect(stats.locator(".roulette-stat-value").nth(0)).toHaveText("1");
+    await expect(stats.locator(".roulette-stat-value").nth(1)).toHaveText(/^[01]$/);
+    await expect(stats.locator(".roulette-stat-value").nth(2)).toHaveText(/^[01]$/);
+  });
+
+  test("resets completed session statistics and the displayed result", async ({ page }) => {
+    test.setTimeout(15000);
+    await page.goto("/games/roulette");
+
+    await page.getByRole("button", { name: "Spin Practice Wheel" }).click();
+    await expect(page.getByRole("status")).toContainText(
+      /Correct prediction|No match/,
+      { timeout: 8000 },
+    );
+
+    await page.getByRole("button", { name: "Reset session" }).click();
+
+    const stats = page.getByRole("region", {
+      name: "Practice session statistics",
+    });
+
+    await expect(stats.locator(".roulette-stat-value").nth(0)).toHaveText("0");
+    await expect(stats.locator(".roulette-stat-value").nth(1)).toHaveText("0");
+    await expect(stats.locator(".roulette-stat-value").nth(2)).toHaveText("0");
+    await expect(stats.locator(".roulette-stat-value").nth(3)).toHaveText("0%");
+    await expect(page.locator(".roulette-result-number")).toHaveCount(0);
+  });
+
+  test("returns to the game lobby", async ({ page }) => {
+    await page.goto("/games/roulette");
+    await page.getByRole("link", { name: "Back to game lobby" }).click();
+
+    await expect(page).toHaveURL(/\/games$/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /FIND YOUR NEXT FAVOURITE/i }),
+    ).toBeVisible();
+  });
+
+  test("fits a narrow mobile viewport without horizontal overflow", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/games/roulette");
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: /EUROPEAN ROULETTE/i }),
+    ).toBeVisible();
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+
+    expect(hasHorizontalOverflow).toBe(false);
+  });
+});
+
+test.describe("European Roulette rules engine", () => {
+  test("contains 37 unique pockets in the European wheel order", () => {
+    expect(EUROPEAN_WHEEL_ORDER).toHaveLength(37);
+    expect(EUROPEAN_WHEEL_ORDER[0]).toBe(0);
+    expect(new Set(EUROPEAN_WHEEL_ORDER).size).toBe(37);
+    expect([...EUROPEAN_WHEEL_ORDER].sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 37 }, (_, number) => number),
+    );
+  });
+
+  test("maps zero, red and black pocket colours correctly", () => {
+    expect(getRouletteColor(0)).toBe("green");
+    expect(getRouletteColor(32)).toBe("red");
+    expect(getRouletteColor(19)).toBe("red");
+    expect(getRouletteColor(2)).toBe("black");
+    expect(getRouletteColor(21)).toBe("red");
+    expect(getRouletteColor(36)).toBe("red");
+    expect(() => getRouletteColor(37)).toThrow(RangeError);
+    expect(() => getRouletteColor(-1)).toThrow(RangeError);
+  });
+
+  test("evaluates number, colour, parity and range predictions", () => {
+    expect(isWinningPrediction({ kind: "number", value: 17 }, 17)).toBe(true);
+    expect(isWinningPrediction({ kind: "number", value: 17 }, 18)).toBe(false);
+
+    expect(isWinningPrediction({ kind: "color", value: "green" }, 0)).toBe(true);
+    expect(isWinningPrediction({ kind: "color", value: "red" }, 32)).toBe(true);
+    expect(isWinningPrediction({ kind: "color", value: "black" }, 2)).toBe(true);
+
+    expect(isWinningPrediction({ kind: "parity", value: "odd" }, 17)).toBe(true);
+    expect(isWinningPrediction({ kind: "parity", value: "even" }, 18)).toBe(true);
+    expect(isWinningPrediction({ kind: "parity", value: "even" }, 0)).toBe(false);
+
+    expect(isWinningPrediction({ kind: "range", value: "low" }, 18)).toBe(true);
+    expect(isWinningPrediction({ kind: "range", value: "high" }, 19)).toBe(true);
+    expect(isWinningPrediction({ kind: "range", value: "low" }, 0)).toBe(false);
+    expect(isWinningPrediction({ kind: "range", value: "high" }, 0)).toBe(false);
+  });
+
+  test("maps random samples to valid pockets and rejects invalid random sources", () => {
+    expect(spinRoulette(() => 0)).toBe(0);
+    expect(spinRoulette(() => 0.5)).toBe(18);
+    expect(spinRoulette(() => 0.999999)).toBe(36);
+
+    expect(() => spinRoulette(() => -0.01)).toThrow(RangeError);
+    expect(() => spinRoulette(() => 1)).toThrow(RangeError);
+    expect(() => spinRoulette(() => Number.NaN)).toThrow(RangeError);
+  });
+});
 async function dealUntilPlayerTurn(page: import("@playwright/test").Page) {
   await page.getByRole("button", { name: "Deal Practice Hand" }).click();
   for (let attempt = 0; attempt < 16; attempt += 1) {
