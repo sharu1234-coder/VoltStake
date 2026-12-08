@@ -76,6 +76,7 @@ export const GAME_CATALOG: GameEntry[] = [
     icon: "wheel",
     artwork: "wheel",
     featured: true,
+    href: "/games/roulette",
   },
   {
     id: "baccarat",
