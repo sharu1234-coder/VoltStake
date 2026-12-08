@@ -1,4 +1,7 @@
-﻿import {
+import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import {
   ArrowRight,
   ArrowUpRight,
   CircleDot,
@@ -92,35 +95,7 @@ const pillars = [
 export default function Home() {
   return (
     <main id="top">
-      <div className="announcement">
-        <span className="announcement-dot" />
-        THE VOLTSTAKE EXPERIENCE
-        <span className="announcement-divider">/</span>
-        SOCIAL PLAY · VIRTUAL CREDITS ONLY
-      </div>
-
-      <header className="site-header">
-        <a href="#top" className="brand" aria-label="VoltStake home">
-          <span className="brand-symbol">
-            <Zap size={23} fill="currentColor" strokeWidth={1.8} />
-          </span>
-          <span className="brand-name">VOLT<span>STAKE</span></span>
-        </a>
-
-        <nav className="main-nav" aria-label="Main navigation">
-          <a className="active" href="#top">Home</a>
-          <a href="#games">Game lobby</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">Our vision</a>
-        </nav>
-
-        <div className="header-actions">
-          <a href="#games" className="header-login">Explore games</a>
-          <a href="#preview" className="header-cta">
-            Discover VoltStake <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </header>
+      <SiteHeader active="home" />
 
       <section className="hero section-shell">
         <div className="hero-copy">
@@ -240,9 +215,9 @@ export default function Home() {
               designed to bring classic game formats to life.
             </p>
           </div>
-          <a href="#preview" className="text-link">
-            Our game vision <ArrowUpRight size={17} />
-          </a>
+          <Link href="/games" className="text-link">
+            Explore all games <ArrowUpRight size={17} />
+          </Link>
         </div>
 
         <div className="game-grid">
@@ -357,30 +332,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
-        <div className="footer-main">
-          <a href="#top" className="brand">
-            <span className="brand-symbol">
-              <Zap size={21} fill="currentColor" />
-            </span>
-            <span className="brand-name">VOLT<span>STAKE</span></span>
-          </a>
-          <span className="footer-motto">A DIFFERENT KIND OF GAME NIGHT.</span>
-          <a href="#top" className="back-top">
-            Back to top <ArrowUpRight size={16} />
-          </a>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 VOLTSTAKE. ALL RIGHTS RESERVED.</span>
-          <span>SOCIAL GAMING · FREE VIRTUAL CREDITS · NO CASH VALUE</span>
-        </div>
-        <p className="footer-disclaimer">
-          VoltStake is an entertainment-focused social gaming concept.
-          Virtual credits have no monetary value and cannot be purchased,
-          transferred, redeemed or exchanged for prizes. No real-money
-          gambling is offered.
-        </p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
