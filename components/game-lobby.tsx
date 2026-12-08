@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
+  ArrowUpRight,
   CircleDot,
   Gem,
   Heart,
@@ -90,9 +92,10 @@ export default function GameLobby() {
         </div>
         <div className="lobby-session-note">
           <span className="lobby-session-dot" />
-          FREE SOCIAL PLAY · NO CASH VALUE
+          {"FREE SOCIAL PLAY \u00B7 NO CASH VALUE"}
         </div>
       </div>
+
 
       <div className="lobby-controls">
         <label className="lobby-search" htmlFor="game-search">
@@ -153,7 +156,7 @@ export default function GameLobby() {
       <div className="lobby-results-bar">
         <p aria-live="polite">
           <strong>{visibleGames.length}</strong> of {GAME_CATALOG.length} experiences
-          {favoritesOnly ? " · your favorites" : ""}
+          {favoritesOnly ? " \u00B7 your favorites" : ""}
         </p>
         <label className="lobby-sort" htmlFor="game-sort">
           <span>Sort by</span>
@@ -208,11 +211,25 @@ export default function GameLobby() {
                   </div>
                 </div>
 
-                <div className="lobby-card-footer">
-                  <span className="lobby-status-dot" />
-                  <span>IN DEVELOPMENT</span>
-                  <span className="lobby-coming-soon">COMING SOON</span>
-                </div>
+                {game.href ? (
+                  <Link
+                    href={game.href}
+                    className="lobby-card-footer lobby-card-footer--practice"
+                    aria-label={`Open ${game.name} practice mode`}
+                  >
+                    <span className="lobby-status-dot" />
+                    <span>PRACTICE MODE</span>
+                    <span className="lobby-coming-soon">
+                      OPEN GAME <ArrowUpRight size={13} aria-hidden="true" />
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="lobby-card-footer">
+                    <span className="lobby-status-dot" />
+                    <span>IN DEVELOPMENT</span>
+                    <span className="lobby-coming-soon">COMING SOON</span>
+                  </div>
+                )}
               </article>
             );
           })}

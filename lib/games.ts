@@ -32,6 +32,7 @@ export type GameEntry = {
   icon: GameIconName;
   artwork: GameArtwork;
   featured: boolean;
+  href?: string;
 };
 
 export const GAME_CATALOG: GameEntry[] = [
@@ -64,6 +65,7 @@ export const GAME_CATALOG: GameEntry[] = [
     icon: "spade",
     artwork: "felt",
     featured: true,
+    href: "/games/blackjack",
   },
   {
     id: "european-roulette",
