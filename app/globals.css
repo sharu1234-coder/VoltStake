@@ -1,6 +1,21 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-light: var(--surface-light);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-line: var(--line);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
 
 :root {
+  color-scheme: dark;
   --background: #080a0d;
   --surface: #101419;
   --surface-light: #151c22;
@@ -24,7 +39,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1111,4 +1126,22 @@ button, a {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
+}
+
+/* VoltStake accessibility and typography foundation */
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.eyebrow,
+.announcement,
+.game-category,
+.game-number,
+.game-tag,
+.development-label,
+.footer-bottom,
+.footer-motto {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
