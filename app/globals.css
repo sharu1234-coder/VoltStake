@@ -2635,3 +2635,1042 @@ button, a {
 @media (prefers-reduced-motion: reduce) {
   .roulette-wheel-rotor { transition-duration: .01ms !important; }
 }
+
+
+/* ============================================================
+   VOLTSTAKE TASK 010 - BACCARAT PRACTICE SIMULATOR
+   ============================================================ */
+
+.baccarat-page {
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+.baccarat-hero {
+  padding-top: 42px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--line);
+}
+
+.baccarat-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: #78847d;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.baccarat-breadcrumb a,
+.baccarat-bottom-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.baccarat-breadcrumb a:hover,
+.baccarat-bottom-link a:hover {
+  color: #e0ff9b;
+}
+
+.baccarat-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-top: 38px;
+}
+
+.baccarat-title-row h1 {
+  margin: 17px 0 10px;
+  font-size: clamp(39px, 5vw, 62px);
+  line-height: 1;
+  letter-spacing: -3px;
+  font-weight: 950;
+}
+
+.baccarat-title-row h1 span,
+.baccarat-control-heading h2 span,
+.baccarat-history-heading h2 span,
+.baccarat-rules-heading h2 span {
+  color: var(--accent);
+}
+
+.baccarat-title-row p {
+  max-width: 610px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.baccarat-no-stakes {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px solid rgba(200,255,85,.22);
+  border-radius: 3px;
+  background: rgba(200,255,85,.035);
+  color: #c8d6b5;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+  white-space: nowrap;
+}
+
+.baccarat-no-stakes svg {
+  color: var(--accent);
+}
+
+.baccarat-session {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: #101519;
+}
+
+.baccarat-session-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #aab4a7;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.baccarat-session-heading > span:nth-child(2) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #85927f;
+  font-size: 7px;
+}
+
+.baccarat-live-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(200,255,85,.45);
+}
+
+.baccarat-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: #aab5ad;
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.baccarat-reset:hover {
+  border-color: rgba(200,255,85,.35);
+  color: var(--accent);
+}
+
+.baccarat-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.baccarat-stats-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 9px;
+  border-right: 1px solid var(--line);
+}
+
+.baccarat-stats-grid > div:last-child {
+  border-right: 0;
+}
+
+.baccarat-stats-grid span {
+  color: #79857d;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.baccarat-stats-grid strong {
+  color: #f0f3e9;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 21px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.baccarat-practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) minmax(300px,.6fr);
+  align-items: start;
+  gap: 17px;
+  padding-top: 45px;
+}
+
+.baccarat-table-card,
+.baccarat-controls-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #101519;
+}
+
+.baccarat-table-card {
+  padding: 18px;
+}
+
+.baccarat-table-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #9da995;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+
+.baccarat-table-topline span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+}
+
+.baccarat-table-topline span:last-child {
+  color: #819087;
+  font-size: 7px;
+}
+
+.baccarat-table {
+  min-height: 420px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 34px clamp(18px, 4vw, 45px) 24px;
+  overflow: hidden;
+  border: 1px solid rgba(200,255,85,.22);
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(56,117,76,.72), transparent 67%),
+    linear-gradient(145deg, #173c2b, #0b241a 64%, #102b20);
+  box-shadow:
+    inset 0 0 90px rgba(0,0,0,.24),
+    0 25px 55px rgba(0,0,0,.18);
+}
+
+.baccarat-table::before {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(214,238,193,.15);
+  border-radius: 4px;
+  content: "";
+  pointer-events: none;
+}
+
+.baccarat-table-mark {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  color: rgba(216,246,199,.045);
+  font-size: clamp(100px, 17vw, 190px);
+  font-weight: 950;
+  letter-spacing: -15px;
+  pointer-events: none;
+}
+
+.baccarat-hands {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 36px minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 255px;
+}
+
+.baccarat-hand {
+  min-width: 0;
+}
+
+.baccarat-hand-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.baccarat-hand-heading h2 {
+  margin: 0;
+  color: #eaf1e4;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 1.7px;
+}
+
+.baccarat-hand-heading span {
+  padding: 5px 7px;
+  border: 1px solid rgba(223,244,215,.16);
+  border-radius: 3px;
+  background: rgba(4,19,12,.2);
+  color: #c8d8c5;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: .7px;
+}
+
+.baccarat-cards {
+  min-height: 119px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.baccarat-card {
+  width: 72px;
+  height: 105px;
+  position: relative;
+  display: grid;
+  flex: 0 0 72px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(16,24,18,.12);
+  border-radius: 7px;
+  background: linear-gradient(145deg, #fffef6, #e4e6d9);
+  color: #19231b;
+  box-shadow: 0 9px 18px rgba(0,0,0,.2);
+}
+
+.baccarat-card--red {
+  color: #b43d3d;
+}
+
+.baccarat-card-corner {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.baccarat-card-corner span {
+  font-size: 12px;
+}
+
+.baccarat-card-center {
+  font-size: 29px;
+}
+
+.baccarat-card-value {
+  position: absolute;
+  right: 5px;
+  bottom: 6px;
+  left: 5px;
+  text-align: center;
+  color: #68736a;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 950;
+}
+
+.baccarat-card-value small {
+  font-size: 6px;
+  letter-spacing: .5px;
+}
+
+.baccarat-card-corner--bottom {
+  top: auto;
+  left: auto;
+  right: 7px;
+  bottom: 27px;
+  transform: rotate(180deg);
+}
+
+.baccarat-empty-cards {
+  color: rgba(229,241,222,.54);
+  font-size: 10px;
+  font-style: italic;
+}
+
+.baccarat-table-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.baccarat-table-divider span {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(200,255,85,.24);
+  border-radius: 50%;
+  background: rgba(5,22,13,.35);
+  color: rgba(207,238,189,.8);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 950;
+}
+
+.baccarat-outcome {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 62px;
+  padding: 12px;
+  border: 1px solid rgba(227,243,214,.15);
+  border-radius: 4px;
+  background: rgba(4,19,12,.3);
+  color: #d4e4cf;
+}
+
+.baccarat-outcome > div:first-child,
+.baccarat-result-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.baccarat-outcome > div:first-child span,
+.baccarat-result-empty span {
+  color: #91a292;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.baccarat-outcome > div:first-child strong,
+.baccarat-result-empty strong {
+  color: #edf4e8;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+}
+
+.baccarat-result-pill {
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+
+.baccarat-result-pill--player {
+  background: #285b9a;
+}
+
+.baccarat-result-pill--banker {
+  background: #a83237;
+}
+
+.baccarat-result-pill--tie {
+  background: #267047;
+}
+
+.baccarat-match,
+.baccarat-no-match {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.baccarat-match {
+  color: var(--accent);
+}
+
+.baccarat-no-match {
+  color: #d5a6a2;
+}
+
+.baccarat-explanation {
+  margin-top: 13px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: #0d1314;
+}
+
+.baccarat-explanation-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1.1px;
+}
+
+.baccarat-explanation ol {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-left: 19px;
+  color: #aab6ab;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.baccarat-controls-card {
+  padding: 22px;
+}
+
+.baccarat-control-heading h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(23px, 2.4vw, 31px);
+  font-weight: 950;
+  letter-spacing: -1.3px;
+}
+
+.baccarat-control-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.baccarat-prediction-options {
+  display: grid;
+  gap: 9px;
+  margin-top: 24px;
+}
+
+.baccarat-prediction {
+  min-height: 67px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255,255,255,.025);
+  text-align: left;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+
+.baccarat-prediction:hover {
+  transform: translateY(-1px);
+  border-color: rgba(200,255,85,.35);
+}
+
+.baccarat-prediction strong {
+  color: #edf1e7;
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+
+.baccarat-prediction span {
+  color: #9aa69d;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.baccarat-prediction--player {
+  border-left: 3px solid #477fc1;
+}
+
+.baccarat-prediction--banker {
+  border-left: 3px solid #c14d52;
+}
+
+.baccarat-prediction--tie {
+  border-left: 3px solid #4c9b6c;
+}
+
+.baccarat-prediction.is-selected {
+  border-color: rgba(200,255,85,.55);
+  background: rgba(200,255,85,.075);
+  box-shadow: inset 0 0 0 1px rgba(200,255,85,.2);
+}
+
+.baccarat-selection-summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 11px;
+  border: 1px solid rgba(200,255,85,.13);
+  background: rgba(200,255,85,.035);
+  color: #a6b2a8;
+  font-size: 9px;
+}
+
+.baccarat-selection-summary svg {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+
+.baccarat-selection-summary strong {
+  color: #e5efd9;
+}
+
+.baccarat-deal-button {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: #11190d;
+  font-size: 10px;
+  font-weight: 950;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.baccarat-deal-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ddff9a;
+}
+
+.baccarat-deal-button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.baccarat-shoe-info {
+  margin-top: 20px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: #0d1314;
+}
+
+.baccarat-shoe-info > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #79857d;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.baccarat-shoe-info > strong {
+  color: #dce8d7;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+}
+
+.baccarat-shoe-track {
+  height: 5px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #26312b;
+}
+
+.baccarat-shoe-track span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width .2s ease;
+}
+
+.baccarat-shoe-info p {
+  margin: 9px 0 0;
+  color: #79857d;
+  font-size: 8px;
+  line-height: 1.65;
+}
+
+.baccarat-status {
+  min-height: 38px;
+  margin: 13px 0 0;
+  color: #aab7a9;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.baccarat-history {
+  padding-top: 65px;
+}
+
+.baccarat-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.baccarat-history-heading h2,
+.baccarat-rules-heading h2 {
+  margin: 13px 0 0;
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 950;
+  letter-spacing: -1.6px;
+}
+
+.baccarat-history-heading > span {
+  color: #859187;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.baccarat-history-list {
+  display: grid;
+  gap: 7px;
+}
+
+.baccarat-history-row {
+  display: grid;
+  grid-template-columns: 55px minmax(110px,1fr) minmax(130px,1fr) auto;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  background: #101519;
+}
+
+.baccarat-history-number {
+  color: var(--accent);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.baccarat-history-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.baccarat-history-row > div strong {
+  color: #e4ecdf;
+  font-size: 9px;
+  font-weight: 950;
+}
+
+.baccarat-history-row > div span {
+  color: #89968c;
+  font-size: 8px;
+}
+
+.baccarat-history-prediction {
+  color: #a3b0a3;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.baccarat-history-match,
+.baccarat-history-miss {
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .7px;
+  text-align: right;
+}
+
+.baccarat-history-match {
+  color: var(--accent);
+}
+
+.baccarat-history-miss {
+  color: #c58b88;
+}
+
+.baccarat-history-empty {
+  margin: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: #101519;
+  color: #89968c;
+  font-size: 10px;
+}
+
+.baccarat-rules {
+  padding-top: 70px;
+  padding-bottom: 50px;
+}
+
+.baccarat-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.baccarat-rules-grid article {
+  min-height: 150px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: #101519;
+}
+
+.baccarat-rules-grid article > span {
+  color: var(--accent);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.baccarat-rules-grid h3 {
+  margin: 14px 0 7px;
+  color: #e7eee5;
+  font-size: 13px;
+}
+
+.baccarat-rules-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.baccarat-practice-disclaimer {
+  margin: 20px 0 0;
+  color: #79847d;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.baccarat-bottom-link {
+  padding-bottom: 65px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+@media (max-width: 1050px) {
+  .baccarat-practice-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .baccarat-controls-card {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: start;
+    column-gap: 20px;
+  }
+
+  .baccarat-control-heading {
+    grid-column: 1 / -1;
+  }
+
+  .baccarat-prediction-options {
+    grid-column: 1;
+  }
+
+  .baccarat-selection-summary,
+  .baccarat-deal-button,
+  .baccarat-shoe-info,
+  .baccarat-status {
+    grid-column: 2;
+  }
+
+  .baccarat-selection-summary {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .baccarat-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .baccarat-stats-grid {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    row-gap: 16px;
+  }
+
+  .baccarat-stats-grid > div:nth-child(3) {
+    border-right: 0;
+  }
+
+  .baccarat-practice-layout {
+    padding-top: 30px;
+  }
+
+  .baccarat-hands {
+    grid-template-columns: minmax(0,1fr);
+    gap: 20px;
+    padding: 10px 0;
+  }
+
+  .baccarat-table-divider {
+    height: 1px;
+    background: rgba(223,244,215,.16);
+  }
+
+  .baccarat-table-divider span {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .baccarat-controls-card {
+    display: block;
+  }
+
+  .baccarat-selection-summary {
+    margin-top: 16px;
+  }
+
+  .baccarat-rules-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .baccarat-hero {
+    padding-top: 31px;
+    padding-bottom: 30px;
+  }
+
+  .baccarat-breadcrumb {
+    font-size: 7px;
+  }
+
+  .baccarat-title-row {
+    margin-top: 28px;
+  }
+
+  .baccarat-title-row h1 {
+    font-size: 38px;
+    letter-spacing: -2px;
+  }
+
+  .baccarat-session {
+    padding: 16px;
+  }
+
+  .baccarat-session-heading {
+    align-items: flex-start;
+  }
+
+  .baccarat-stats-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .baccarat-stats-grid > div:nth-child(2),
+  .baccarat-stats-grid > div:nth-child(4) {
+    border-right: 0;
+  }
+
+  .baccarat-stats-grid > div:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .baccarat-practice-layout {
+    gap: 12px;
+  }
+
+  .baccarat-table-card {
+    padding: 12px;
+  }
+
+  .baccarat-table-topline {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .baccarat-table {
+    min-height: 480px;
+    padding: 27px 14px 18px;
+  }
+
+  .baccarat-cards {
+    gap: 7px;
+  }
+
+  .baccarat-card {
+    width: 61px;
+    height: 90px;
+    flex-basis: 61px;
+  }
+
+  .baccarat-card-center {
+    font-size: 25px;
+  }
+
+  .baccarat-card-corner {
+    font-size: 11px;
+  }
+
+  .baccarat-card-value {
+    font-size: 9px;
+  }
+
+  .baccarat-outcome {
+    justify-content: flex-start;
+  }
+
+  .baccarat-controls-card {
+    padding: 17px 14px;
+  }
+
+  .baccarat-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .baccarat-history-row {
+    grid-template-columns: 38px minmax(0,1fr) auto;
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .baccarat-history-prediction {
+    grid-column: 2;
+  }
+
+  .baccarat-history-match,
+  .baccarat-history-miss {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+
+  .baccarat-rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
