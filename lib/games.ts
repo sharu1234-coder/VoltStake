@@ -87,6 +87,7 @@ export const GAME_CATALOG: GameEntry[] = [
     icon: "gem",
     artwork: "royal",
     featured: false,
+    href: "/games/baccarat",
   },
   {
     id: "poker-room",
