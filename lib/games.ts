@@ -128,6 +128,7 @@ export const GAME_CATALOG: GameEntry[] = [
     icon: "trophy",
     artwork: "dice",
     featured: false,
+    href: "/games/sic-bo",
   },
   {
     id: "craps",
