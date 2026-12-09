@@ -27,8 +27,8 @@ test.describe("VoltStake game lobby", () => {
     ).toBeVisible();
     await expect(page.locator("article.lobby-card")).toHaveCount(12);
     await expect(page.getByText("12 of 12 experiences")).toBeVisible();
-    await expect(page.getByText("IN DEVELOPMENT", { exact: true })).toHaveCount(9);
-    await expect(page.getByText("PRACTICE MODE", { exact: true })).toHaveCount(3);
+    await expect(page.getByText("IN DEVELOPMENT", { exact: true })).toHaveCount(8);
+    await expect(page.getByText("PRACTICE MODE", { exact: true })).toHaveCount(4);
     await expect(
       page.getByText("FREE SOCIAL PLAY · NO CASH VALUE", { exact: true }),
     ).toBeVisible();
